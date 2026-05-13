@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="description" content="PWA per practicar triangles semblants: raons, escales i costats desconeguts." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Triangles semblants</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <section class="hero">
+      <div>
+        <h1>Triangles semblants</h1>
+        <p class="subtitle">Practica raons de semblança, costats proporcionals i escales amb exercicis generats automàticament. Pensada per instal·lar-la com a app en Android.</p>
+      </div>
+      <div class="install">
+        <button id="installBtn" class="hidden">Instal·la l'app</button>
+        <span id="installHelp" class="small">A Android: obre-la amb Chrome i toca “Afegeix a la pantalla d'inici”.</span>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <div class="tabs" aria-label="Modes de pràctica">
+          <button class="secondary active" data-mode="side">Troba un costat</button>
+          <button class="secondary" data-mode="scale">Raó de semblança</button>
+          <button class="secondary" data-mode="real">Problema real</button>
+        </div>
+
+        <div class="problem-title">
+          <div>
+            <div class="badge" id="levelBadge">Nivell 1</div>
+            <p class="question" id="question">Carregant exercici...</p>
+          </div>
+          <button class="ghost" id="newBtn">Nou</button>
+        </div>
+
+        <div class="triangle-box" id="drawing" aria-label="Dibuix de dos triangles semblants"></div>
+        <p class="hint" id="hint"></p>
+
+        <div class="answer-row">
+          <input id="answer" type="number" inputmode="decimal" step="0.01" placeholder="Escriu la resposta" aria-label="Resposta" />
+          <button id="checkBtn">Comprova</button>
+        </div>
+        <div class="feedback" id="feedback">Escriu el resultat. Pots fer servir decimals si cal.</div>
+      </article>
+
+      <aside class="card panel">
+        <h2>Progrés</h2>
+        <div class="stats">
+          <div class="stat"><strong id="okCount">0</strong><span>encerts</span></div>
+          <div class="stat"><strong id="tryCount">0</strong><span>intents</span></div>
+          <div class="stat"><strong id="streak">0</strong><span>ratxa</span></div>
+        </div>
+        <hr />
+        <h2>Recordatori</h2>
+        <div class="formula">costat gran / costat petit = costat corresponent gran / costat corresponent petit</div>
+        <p class="small">Dos triangles són semblants si tenen la mateixa forma. Els costats corresponents mantenen sempre la mateixa proporció.</p>
+        <button id="resetBtn" class="ghost">Reinicia progrés</button>
+      </aside>
+    </section>
+
+    <section class="card lesson">
+      <h2>Com es resol?</h2>
+      <ol>
+        <li>Busca quins costats es corresponen en els dos triangles.</li>
+        <li>Calcula la raó de semblança: divideix un costat d'un triangle pel seu corresponent.</li>
+        <li>Multiplica o divideix per aquesta raó per trobar el costat desconegut.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
